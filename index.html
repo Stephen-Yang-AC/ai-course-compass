@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="依大學AI課程指標設計指引建立的課程健檢與能力地圖系統">
+  <title>AI課程羅盤｜大學AI課程指標系統</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">AI</div>
+        <div><strong>課程羅盤</strong><span>大學AI課程指標系統</span></div>
+      </div>
+      <nav aria-label="主要導覽">
+        <button class="nav-item active" data-view="dashboard"><span>01</span>總覽</button>
+        <button class="nav-item" data-view="assessment"><span>02</span>課程健檢</button>
+        <button class="nav-item" data-view="indicators"><span>03</span>指標庫</button>
+        <button class="nav-item" data-view="courses"><span>04</span>課程地圖</button>
+        <button class="nav-item" data-view="report"><span>05</span>精進建議</button>
+      </nav>
+      <div class="sidebar-note"><span class="pulse"></span>依附件 V4 指引建置<br><small>資料僅儲存於此裝置</small></div>
+    </aside>
+
+    <main id="main">
+      <header class="topbar">
+        <div><p class="eyebrow">NTNU · AI CURRICULUM COMPASS</p><h1 id="page-title">課程治理總覽</h1></div>
+        <div class="top-actions">
+          <button class="ghost" id="export-btn">匯出資料</button>
+          <button class="primary" data-go="assessment">＋ 新增健檢</button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboard">
+        <div class="hero-card">
+          <div><span class="status-chip">指引 V4 · 115年8月</span><h2>讓每一門 AI 課程，都能看見能力與職涯的連線。</h2><p>以學生與教師 A／B／C／D 能力指標為核心，盤點課程、辨識缺口，並銜接五類產業人才能力。</p><button class="text-link" data-go="indicators">查看完整指標 →</button></div>
+          <div class="orbit" aria-label="四大核心能力圖示"><div class="orbit-center">以人<br>為中心</div><span class="oa">A</span><span class="ob">B</span><span class="oc">C</span><span class="od">D</span></div>
+        </div>
+        <div class="metric-grid">
+          <article class="metric"><div class="metric-label">學生核心指標</div><strong>10</strong><span>大專校院 IV</span></article>
+          <article class="metric"><div class="metric-label">教師核心指標</div><strong>10</strong><span>大專校院 II</span></article>
+          <article class="metric"><div class="metric-label">產業能力類型</div><strong>5</strong><span>應用／開發雙軌</span></article>
+          <article class="metric accent"><div class="metric-label">已完成健檢</div><strong id="assessment-count">0</strong><span>筆課程紀錄</span></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">CAPABILITY COVERAGE</p><h3>能力面向涵蓋度</h3></div><button class="icon-btn" data-go="assessment" aria-label="前往課程健檢">＋</button></div><div id="coverage-bars" class="coverage-bars"></div></article>
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">PATHWAY</p><h3>雙軌學習路徑</h3></div></div><div class="pathway"><div><span>普及型</span><strong>AI 應用人才</strong><p>AI應用素養 → AI工具應用</p></div><div class="path-arrow">→</div><div><span>進階型</span><strong>AI 開發人才</strong><p>程式語言 → 模型訓練 → 服務開發</p></div></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="assessment">
+        <div class="section-intro"><div><p class="eyebrow">COURSE CHECKUP</p><h2>課程指標健檢</h2><p>填寫課程資訊並評估各項指標的對應程度，系統將產生能力雷達與精進優先序。</p></div><div class="stepper"><span class="active">1 課程</span><span>2 指標</span><span>3 結果</span></div></div>
+        <form id="assessment-form">
+          <div class="form-card">
+            <h3>基本資料</h3>
+            <div class="form-grid"><label>課程名稱<input id="course-name" required placeholder="例：生成式AI實務應用"></label><label>開課單位<input id="department" required placeholder="例：共同教育委員會"></label><label>路徑定位<select id="path"><option value="普及型">普及型</option><option value="進階型">進階型</option><option value="教師增能">教師增能</option></select></label><label>評估對象<select id="audience"><option value="student">學生能力指標</option><option value="teacher">教師能力指標</option></select></label></div>
+          </div>
+          <div class="form-card"><div class="panel-head"><div><h3>指標對應程度</h3><p>0 未涵蓋 · 1 初步提及 · 2 教學實作 · 3 完整評量</p></div><button type="button" class="ghost" id="fill-demo">填入示範</button></div><div id="assessment-items" class="assessment-items"></div></div>
+          <div class="form-actions"><button type="reset" class="ghost">清除</button><button type="submit" class="primary">儲存並產生分析</button></div>
+        </form>
+        <div id="result-card" class="result-card hidden" aria-live="polite"></div>
+      </section>
+
+      <section class="view" id="indicators">
+        <div class="section-intro"><div><p class="eyebrow">INDICATOR LIBRARY</p><h2>大學 AI 能力指標庫</h2><p>完整收錄附件所列之大專學生 IV 與大專教師 II 指標。</p></div></div>
+        <div class="toolbar"><div class="segmented"><button class="active" data-role="student">學生指標</button><button data-role="teacher">教師指標</button></div><input id="indicator-search" type="search" placeholder="搜尋編碼、能力或關鍵字…" aria-label="搜尋指標"></div>
+        <div id="indicator-list" class="indicator-list"></div>
+      </section>
+
+      <section class="view" id="courses">
+        <div class="section-intro"><div><p class="eyebrow">COURSE MAP</p><h2>臺師大 AI 課程地圖</h2><p>依附件公開盤點資料呈現，可依能力面向與路徑快速篩選。</p></div></div>
+        <div class="toolbar"><div id="course-filters" class="filter-pills"><button class="active" data-filter="all">全部</button><button data-filter="A">A 學習</button><button data-filter="B">B 責任</button><button data-filter="C">C 解題</button><button data-filter="D">D 人本</button></div><span id="course-total"></span></div>
+        <div id="course-list" class="course-list"></div>
+      </section>
+
+      <section class="view" id="report">
+        <div class="section-intro"><div><p class="eyebrow">IMPROVEMENT PLAN</p><h2>課程精進建議</h2><p>結合指引提出的六項治理策略與八門建議新增課程，依目前健檢資料標示優先事項。</p></div><button class="ghost" onclick="window.print()">列印報告</button></div>
+        <div id="priority-summary" class="priority-summary"></div>
+        <div class="report-grid"><div><h3>六項治理策略</h3><div id="strategy-list" class="strategy-list"></div></div><div><h3>建議新增課程</h3><div id="recommended-list" class="recommended-list"></div></div></div>
+      </section>
+      <footer>大學 AI 課程指標系統 · 依《大學AI課程指標設計指引 V4》建置 <span>以人為中心 · 專業整合 · 職涯導向</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
